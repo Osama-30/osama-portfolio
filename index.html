@@ -297,6 +297,22 @@
       font-weight: 500;
     }
 
+    .osama-strip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .osama-strip button:hover,
+    .osama-strip button.active {
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
     /* =========================================
        4. الأقسام ومعرض الأعمال
        ========================================= */
@@ -953,9 +969,10 @@
 
       <!-- شريط التخصصات -->
       <div class="osama-strip">
-        <span><b>01</b> تصاميم</span>
-        <span><b>02</b> هويات بصرية</span>
-        <span><b>03</b> تحريك</span>
+        <button type="button" data-category="تصاميم"><b>01</b> تصاميم</button>
+        <button type="button" data-category="تصاميم وكالة دعاية وإعلان"><b>02</b> تصاميم وكالة دعاية وإعلان</button>
+        <button type="button" data-category="هويات بصرية"><b>03</b> هويات بصرية</button>
+        <button type="button" data-category="تحريك"><b>04</b> تحريك</button>
       </div>
 
       <!-- معرض الأعمال -->
@@ -1324,6 +1341,17 @@
     });
 
     /* التصفية وعرض المشاريع */
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProjects();
+      document.querySelectorAll(".osama-strip button").forEach((button) => {
+        const isActive = button.dataset.category === cat;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
     function renderFilters() {
       filterBar.innerHTML = "";
       categories.forEach((cat) => {
@@ -1331,12 +1359,9 @@
         btn.type = "button";
         btn.className = "osama-filter" + (activeCategory === cat ? " active" : "");
         btn.textContent = cat;
-        btn.addEventListener("click", () => {
-          activeCategory = cat;
-      
-    renderFilters();
-          renderProjects();
-        });
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(activeCategory === cat));
+        btn.addEventListener("click", () => selectCategory(cat));
         filterBar.appendChild(btn);
       });
     }
@@ -1426,6 +1451,13 @@
         }
       });
     }
+
+    document.querySelectorAll(".osama-strip button").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectCategory(button.dataset.category);
+        document.getElementById("work").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
 
     renderFilters();
     renderProjects();
