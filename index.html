@@ -458,6 +458,28 @@
       }
     }
 
+    @keyframes cardEnterRight {
+      from {
+        opacity: 0;
+        transform: translateX(90px) translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardEnterLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-90px) translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+      }
+    }
+
     .osama-card {
       --card-rx: 0deg;
       --card-ry: 0deg;
@@ -1521,6 +1543,7 @@
         const card = document.createElement("article");
         card.className = "osama-card";
         card.style.animationDelay = (idx * 90) + "ms";
+        card.style.animationName = idx % 2 === 0 ? "cardEnterRight" : "cardEnterLeft";
         card.tabIndex = 0;
 
         if (project.videoUrl) {
