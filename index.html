@@ -459,6 +459,12 @@
     }
 
     .osama-card {
+      --card-rx: 0deg;
+      --card-ry: 0deg;
+      --image-x: 0px;
+      --image-y: 0px;
+      transform-style: preserve-3d;
+      will-change: transform;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -470,7 +476,7 @@
     }
 
     .osama-card:hover {
-      transform: translateY(-6px);
+      transform: perspective(900px) translateY(-6px) rotateX(var(--card-rx)) rotateY(var(--card-ry));
       border-color: rgba(197, 164, 109, 0.55);
       box-shadow: 0 22px 46px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(197, 164, 109, 0.18);
     }
@@ -531,7 +537,26 @@
     }
 
     .osama-card:hover .osama-thumb-img {
-      transform: scale(1.055);
+      transform: translate3d(var(--image-x), var(--image-y), 18px) scale(1.075);
+    }
+
+    .osama-card:hover .osama-thumb-video {
+      transform: translate3d(var(--image-x), var(--image-y), 18px) scale(1.055);
+    }
+
+    .osama-thumb-video,
+    .osama-thumb-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .osama-card-info {
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateZ(0);
+    }
+
+    .osama-card:hover .osama-card-info {
+      transform: translateZ(22px);
     }
 
     .osama-number {
@@ -651,6 +676,15 @@
       .osama-about-logo, .osama-card {
         animation: none;
         opacity: 1;
+      }
+      .osama-card,
+      .osama-card:hover,
+      .osama-card:hover .osama-thumb-img,
+      .osama-card:hover .osama-thumb-video,
+      .osama-card-info,
+      .osama-card:hover .osama-card-info {
+        transform: none;
+        transition: none;
       }
     }
 
@@ -1522,6 +1556,22 @@
         }
 
         card.addEventListener("click", () => openProjectModal(project.id));
+        card.addEventListener("pointermove", (e) => {
+          if (e.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty("--card-rx", ((0.5 - y) * 7).toFixed(2) + "deg");
+          card.style.setProperty("--card-ry", ((x - 0.5) * 7).toFixed(2) + "deg");
+          card.style.setProperty("--image-x", ((x - 0.5) * -10).toFixed(1) + "px");
+          card.style.setProperty("--image-y", ((y - 0.5) * -10).toFixed(1) + "px");
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--card-rx", "0deg");
+          card.style.setProperty("--card-ry", "0deg");
+          card.style.setProperty("--image-x", "0px");
+          card.style.setProperty("--image-y", "0px");
+        });
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
