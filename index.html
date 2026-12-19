@@ -1163,7 +1163,7 @@
       {
         id: "p_agency",
         tone: "sand",
-        category: "تصاميم",
+        category: "تصاميم وكالة دعاية وإعلان",
         subtitle: "مشروع شخصي / عميل",
         title: "تصاميم وكالة دعاية وإعلان",
         description: "تصاميم إعلانية وتجارية متنوعة لحملات الوكالات الإعلانية، تجمع بين الجذب البصري ووضوح الرسالة التسويقية.",
@@ -1600,7 +1600,7 @@
     function loadHostedAgencyImages() {
       const target = projects.find((p) => p.id === "p_agency");
       if (!target) return;
-      const exts = ["jpg", "png", "webp"];
+      const exts = ["jpeg", "jpg", "png", "webp"];
       for (let i = 1; i <= 12; i++) {
         exts.forEach((ext) => {
           const src = "agency/design" + i + "." + ext;
