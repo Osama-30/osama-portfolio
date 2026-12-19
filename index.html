@@ -492,9 +492,17 @@
       border-radius: 18px;
       overflow: hidden;
       cursor: pointer;
-      opacity: 0;
-      animation: cardFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #work:not(.is-entered) .osama-card {
+      opacity: 0;
+    }
+
+    #work.is-entered .osama-card {
+      animation-duration: 0.55s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      animation-fill-mode: forwards;
     }
 
     .osama-card:hover {
@@ -696,6 +704,11 @@
 
     @media (prefers-reduced-motion: reduce) {
       .osama-about-logo, .osama-card {
+        animation: none;
+        opacity: 1;
+      }
+      #work:not(.is-entered) .osama-card,
+      #work.is-entered .osama-card {
         animation: none;
         opacity: 1;
       }
@@ -1635,6 +1648,21 @@
     renderFilters();
     renderProjects();
     renderContacts();
+
+    const workSection = document.getElementById("work");
+    if ("IntersectionObserver" in window) {
+      const workObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          workSection.classList.add("is-entered");
+          observer.disconnect();
+        });
+      }, { threshold: 0.16 });
+      workObserver.observe(workSection);
+    } else {
+      workSection.classList.add("is-entered");
+    }
+
     /* فحص تلقائي لمقاطع مجلد videos وإظهار الموجود منها فقط */
     function loadHostedMotionVideos() {
       hostedMotionConfig.forEach((item, idx) => {
