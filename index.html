@@ -1303,13 +1303,7 @@
         </div>
         <div class="osama-filters-row">
           <div id="filterBar" class="osama-filters" role="tablist" aria-label="تصفية الأعمال"></div>
-          <div class="osama-edit-tools">
-            <input id="imgFileInput" type="file" accept="image/*" multiple style="display:none;" />
-            <button id="addImagesBtn" class="osama-upload-img" type="button">+ إضافة صور</button>
-            <input id="mp4FileInput" type="file" accept="video/mp4,.mp4" multiple style="display:none;" />
-            <input id="agencyImageInput" type="file" accept="image/*" multiple style="display:none;" />
-            <button id="addMp4Btn" class="osama-upload-mp4" type="button">+ إضافة مقطع MP4</button>
-          </div>
+          <div class="osama-edit-tools" aria-hidden="true"></div>
         </div>
         <div id="projectGrid" class="osama-grid"></div>
       </section>
@@ -1376,53 +1370,9 @@
         <div class="osama-modal-actions">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button id="closeModalBtn" class="osama-modal-close" type="button">إغلاق المعاينة</button>
-            <button id="modalAddImageBtn" class="osama-modal-add-img" type="button">+ إضافة صور</button>
           </div>
-          <button id="deleteModalItemBtn" class="osama-modal-delete" type="button">حذف المقطع</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- نافذة إضافة الصور -->
-  <div id="addImagesModal" class="osama-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addImagesTitle">
-    <div class="img-modal-box">
-      <div class="img-modal-head">
-        <h3 id="addImagesTitle">إضافة صور إلى معرض الأعمال</h3>
-        <button id="closeAddImagesBtn" class="img-modal-close-x" type="button" aria-label="إغلاق">×</button>
-      </div>
-      <form id="addImagesForm">
-        <div class="img-form-field">
-          <label for="imgTargetSelect">أين تريد إضافة الصور؟</label>
-          <select id="imgTargetSelect" class="img-form-select"></select>
-        </div>
-        <div id="newProjectFields" style="display:none;">
-          <div class="img-form-field">
-            <label for="newProjCategory">التصنيف</label>
-            <select id="newProjCategory" class="img-form-select">
-              <option value="تصاميم">تصاميم</option>
-              <option value="هويات بصرية">هويات بصرية</option>
-            </select>
-          </div>
-          <div class="img-form-field">
-            <label for="newProjTitle">عنوان المشروع</label>
-            <input id="newProjTitle" class="img-form-input" type="text" placeholder="مثال: تصاميم حملة إعلانية" />
-          </div>
-          <div class="img-form-field">
-            <label for="newProjDesc">وصف مختصر</label>
-            <textarea id="newProjDesc" class="img-form-textarea" placeholder="وصف موجز للمشروع وفكرته..."></textarea>
-          </div>
-        </div>
-        <div class="img-form-field">
-          <label>اختر الصور من جهازك</label>
-          <button id="pickImagesBtn" class="img-drop-btn" type="button">+ اختيار صورة أو عدة صور</button>
-          <div id="imgPreviewList" class="img-preview-list"></div>
-        </div>
-        <div class="osama-modal-actions" style="margin-top:18px;">
-          <button type="submit" class="osama-modal-close">إضافة للمعرض</button>
-          <button id="cancelAddImagesBtn" type="button" class="osama-filter">إلغاء</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -1443,7 +1393,6 @@
         subtitle: "مشروع شخصي / عميل",
         title: "تصاميم وكالة دعاية وإعلان",
         description: "تصاميم إعلانية وتجارية متنوعة لحملات الوكالات الإعلانية، تجمع بين الجذب البصري ووضوح الرسالة التسويقية.",
-        allowImageUpload: true,
         images: []
       },
       {
@@ -1544,12 +1493,6 @@
     const modalTitle = document.getElementById("modalTitle");
     const modalDesc = document.getElementById("modalDesc");
     const closeModalBtn = document.getElementById("closeModalBtn");
-    const deleteModalItemBtn = document.getElementById("deleteModalItemBtn");
-    const addMp4Btn = document.getElementById("addMp4Btn");
-    const mp4FileInput = document.getElementById("mp4FileInput");
-    const agencyImageInput = document.getElementById("agencyImageInput");
-    const modalAddImageBtn = document.getElementById("modalAddImageBtn");
-    let uploadTargetProjectId = "p_agency";
     const toast = document.getElementById("toast");
 
     yearEl.textContent = String(new Date().getFullYear());
@@ -1658,7 +1601,7 @@
         } else {
           const ph = document.createElement("div");
           ph.className = "osama-thumb-placeholder";
-          ph.innerHTML = '<span>لا توجد صور مضافة بعد</span><small>اضغط على «+ إضافة صور» لإضافة تصاميمك هنا</small>';
+          ph.innerHTML = '<span>لا توجد صور مضافة بعد</span><small>قريبًا</small>';
           modalThumb.appendChild(ph);
         }
 
@@ -1683,8 +1626,6 @@
         }
       }
 
-      deleteModalItemBtn.classList.toggle("show", Boolean((project.videoUrl && !project.isHosted) || project.isUserAdded));
-      if (modalAddImageBtn) modalAddImageBtn.classList.toggle("show", Boolean(project.allowImageUpload));
       modalCategory.textContent = project.category;
       modalSubtitle.textContent = project.subtitle || "مشروع شخصي / عميل";
       modalTitle.textContent = project.title;
@@ -1759,9 +1700,7 @@
         emptyBox.className = "osama-empty";
         if (activeCategory === "تحريك") {
           emptyBox.innerHTML =
-            '<div>لا توجد مقاطع في قسم «تحريك» بعد.</div>' +
-            '<div class="osama-empty-actions"><button type="button" class="osama-upload-mp4">+ إضافة مقطع MP4</button></div>';
-          emptyBox.querySelector("button").addEventListener("click", () => mp4FileInput.click());
+            '<div>لا توجد مقاطع في قسم «تحريك» بعد.</div>';
         } else {
           emptyBox.innerHTML = '<div>قريبًا — سيتم إضافة أعمال قسم «' + escapeHtml(activeCategory) + '» هنا.</div>';
         }
@@ -1796,18 +1735,14 @@
             "</div>";
         } else {
           const photoBadge = imgs.length > 0 ? '<span class="osama-photo-count">' + imgs.length + (imgs.length === 1 ? " صورة" : " صور") + "</span>" : "";
-          const uploadBtnHtml = project.allowImageUpload
-            ? '<button type="button" class="osama-quick-upload" data-upload-id="' + escapeHtml(project.id) + '">+ إضافة صور</button>'
-            : "";
           const mediaHtml = cover
             ? '<img class="osama-thumb-img" src="' + escapeHtml(cover) + '" alt="' + escapeHtml(project.title) + '" />'
-            : '<div class="osama-thumb-placeholder"><span>' + escapeHtml(project.title) + '</span><small>' + (project.allowImageUpload ? 'اضغط على «+ إضافة صور» لإضافة الأعمال' : 'قريبًا') + '</small></div>';
+            : '<div class="osama-thumb-placeholder"><span>' + escapeHtml(project.title) + '</span><small>قريبًا</small></div>';
 
           card.innerHTML =
             '<div class="osama-thumb ' + (project.tone || "sand") + '">' +
               '<span class="osama-number">' + mark + " / " + total + "</span>" +
               photoBadge +
-              uploadBtnHtml +
               mediaHtml +
             "</div>" +
             '<div class="osama-card-info">' +
@@ -1816,14 +1751,6 @@
               "<p>" + escapeHtml(project.description) + "</p>" +
             "</div>";
 
-          const quickBtn = card.querySelector(".osama-quick-upload");
-          if (quickBtn) {
-            quickBtn.addEventListener("click", (ev) => {
-              ev.stopPropagation();
-              uploadTargetProjectId = project.id;
-              agencyImageInput.click();
-            });
-          }
         }
 
         card.addEventListener("click", () => openProjectModal(project.id));
@@ -1836,181 +1763,6 @@
         projectGrid.appendChild(card);
       });
     }
-
-    /* إضافة الصور (لمشروع موجود أو مشروع جديد) */
-    const addImagesBtn = document.getElementById("addImagesBtn");
-    const imgFileInput = document.getElementById("imgFileInput");
-    const addImagesModal = document.getElementById("addImagesModal");
-    const closeAddImagesBtn = document.getElementById("closeAddImagesBtn");
-    const cancelAddImagesBtn = document.getElementById("cancelAddImagesBtn");
-    const addImagesForm = document.getElementById("addImagesForm");
-    const imgTargetSelect = document.getElementById("imgTargetSelect");
-    const newProjectFields = document.getElementById("newProjectFields");
-    const newProjCategory = document.getElementById("newProjCategory");
-    const newProjTitle = document.getElementById("newProjTitle");
-    const newProjDesc = document.getElementById("newProjDesc");
-    const pickImagesBtn = document.getElementById("pickImagesBtn");
-    const imgPreviewList = document.getElementById("imgPreviewList");
-    let pendingImages = [];
-
-    function populateImageTargets() {
-      imgTargetSelect.innerHTML = "";
-      projects.filter((p) => !p.videoUrl).forEach((p) => {
-        const opt = document.createElement("option");
-        opt.value = p.id;
-        opt.textContent = "إضافة إلى مشروع: " + p.title + " (" + p.category + ")";
-        imgTargetSelect.appendChild(opt);
-      });
-      const newOpt = document.createElement("option");
-      newOpt.value = "__new__";
-      newOpt.textContent = "+ إنشاء مشروع صور جديد";
-      imgTargetSelect.appendChild(newOpt);
-      newProjectFields.style.display = imgTargetSelect.value === "__new__" ? "block" : "none";
-    }
-
-    function renderPendingImages() {
-      imgPreviewList.innerHTML = "";
-      pendingImages.forEach((src, i) => {
-        const item = document.createElement("div");
-        item.className = "img-preview-item";
-        item.innerHTML = '<img src="' + escapeHtml(src) + '" alt="معاينة ' + (i + 1) + '" /><button type="button" aria-label="إزالة">×</button>';
-        item.querySelector("button").addEventListener("click", () => {
-          pendingImages.splice(i, 1);
-          renderPendingImages();
-        });
-        imgPreviewList.appendChild(item);
-      });
-    }
-
-    function openAddImagesModal() {
-      pendingImages = [];
-      newProjTitle.value = "";
-      newProjDesc.value = "";
-      populateImageTargets();
-      renderPendingImages();
-      addImagesModal.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeAddImagesModal() {
-      addImagesModal.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    addImagesBtn.addEventListener("click", openAddImagesModal);
-    closeAddImagesBtn.addEventListener("click", closeAddImagesModal);
-    cancelAddImagesBtn.addEventListener("click", closeAddImagesModal);
-    addImagesModal.addEventListener("click", (e) => {
-      if (e.target === addImagesModal) closeAddImagesModal();
-    });
-    imgTargetSelect.addEventListener("change", () => {
-      newProjectFields.style.display = imgTargetSelect.value === "__new__" ? "block" : "none";
-    });
-    pickImagesBtn.addEventListener("click", () => imgFileInput.click());
-
-    imgFileInput.addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      files.forEach((file) => {
-        if (!file.type.startsWith("image/")) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result === "string") {
-            pendingImages.push(reader.result);
-            renderPendingImages();
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-      imgFileInput.value = "";
-    });
-
-    addImagesForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!pendingImages.length) {
-        showToast("اختر صورة واحدة على الأقل أولًا");
-        return;
-      }
-      const target = imgTargetSelect.value;
-      if (target === "__new__") {
-        const title = (newProjTitle.value || "").trim() || "مشروع تصميم جديد";
-        const cat = newProjCategory.value || "تصاميم";
-        const desc = (newProjDesc.value || "").trim() || "عمل بصري مضاف حديثًا إلى معرض الأعمال.";
-        projects.push({
-          id: "img_p_" + Date.now(),
-          tone: "sand",
-          category: cat,
-          subtitle: "مشروع شخصي / عميل",
-          title: title,
-          description: desc,
-          images: pendingImages.slice(),
-          isUserAdded: true
-        });
-        activeCategory = cat;
-        renderFilters();
-        renderProjects();
-        closeAddImagesModal();
-        showToast("تمت إضافة المشروع والصور بنجاح");
-      } else {
-        const proj = projects.find((p) => p.id === target);
-        if (proj) {
-          proj.images = (proj.images || []).concat(pendingImages);
-          renderProjects();
-          closeAddImagesModal();
-          showToast("تمت إضافة " + pendingImages.length + " صور إلى «" + proj.title + "»");
-        }
-      }
-    });
-
-    /* إضافة وحذف مقاطع MP4 */
-    addMp4Btn.addEventListener("click", () => mp4FileInput.click());
-
-    mp4FileInput.addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      let addedCount = 0;
-
-      files.forEach((file) => {
-        const isMp4 = file.type === "video/mp4" || /\.mp4$/i.test(file.name);
-        if (!isMp4) return;
-        const videoUrl = URL.createObjectURL(file);
-        const cleanTitle = file.name.replace(/\.mp4$/i, "").replace(/[_-]+/g, " ").trim() || "مقطع تحريك جديد";
-        projects.push({
-          id: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          tone: "sand",
-          category: "تحريك",
-          subtitle: "مقطع فيديو · MP4",
-          title: cleanTitle,
-          description: "عمل تحريك وموشن جرافيك بصيغة MP4 — اضغط لتشغيل المقطع ومعاينته بالكامل.",
-          images: [],
-          videoUrl: videoUrl
-        });
-        addedCount++;
-      });
-
-      mp4FileInput.value = "";
-      if (addedCount > 0) {
-        activeCategory = "تحريك";
-        renderFilters();
-        renderProjects();
-        showToast(addedCount === 1 ? "تمت إضافة مقطع MP4 إلى قسم تحريك" : "تمت إضافة " + addedCount + " مقاطع MP4 إلى قسم تحريك");
-      } else {
-        showToast("يرجى اختيار ملفات بصيغة MP4 فقط");
-      }
-    });
-
-    deleteModalItemBtn.addEventListener("click", () => {
-      const idx = projects.findIndex((p) => p.id === modalProjectId);
-      if (idx === -1) return;
-      const removed = projects[idx];
-      if (removed.videoUrl) {
-        try { URL.revokeObjectURL(removed.videoUrl); } catch (e) {}
-      }
-      projects.splice(idx, 1);
-      closeProjectModal();
-      renderProjects();
-      showToast("تم حذف المقطع");
-    });
 
     /* وسائل التواصل */
     function renderContacts() {
@@ -2074,44 +1826,6 @@
     }
 
     loadHostedMotionVideos();
-    /* إضافة صور إلى مشروع تصاميم وكالة دعاية وإعلان */
-    if (modalAddImageBtn) {
-      modalAddImageBtn.addEventListener("click", () => {
-        uploadTargetProjectId = modalProjectId || "p_agency";
-        agencyImageInput.click();
-      });
-    }
-
-    if (agencyImageInput) {
-      agencyImageInput.addEventListener("change", (e) => {
-        const files = Array.from(e.target.files || []).filter((f) => /^image\//i.test(f.type));
-        if (!files.length) return;
-        const target = projects.find((p) => p.id === uploadTargetProjectId) || projects.find((p) => p.id === "p_agency");
-        if (!target) return;
-
-        let loaded = 0;
-        files.forEach((file) => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            if (typeof reader.result === "string") {
-              target.images.push(reader.result);
-            }
-            loaded++;
-            if (loaded === files.length) {
-              renderProjects();
-              if (modalProjectId === target.id) {
-                modalImageIndex = target.images.length - 1;
-                renderModal();
-              }
-              showToast(files.length === 1 ? "تمت إضافة الصورة إلى «" + target.title + "»" : "تمت إضافة " + files.length + " صور إلى «" + target.title + "»");
-            }
-          };
-          reader.readAsDataURL(file);
-        });
-        agencyImageInput.value = "";
-      });
-    }
-
     /* فحص تلقائي لصور مجلد agency على الاستضافة (design1.jpg..design12.jpg أو .png أو .webp) */
     function loadHostedAgencyImages() {
       const target = projects.find((p) => p.id === "p_agency");
