@@ -351,189 +351,6 @@
       margin-bottom: 0;
     }
 
-    .osama-edit-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .osama-upload-img {
-      background: var(--gold);
-      border: 1px solid var(--gold);
-      color: #171512;
-      border-radius: 999px;
-      padding: 9px 18px;
-      font: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-
-    .osama-upload-img:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .img-modal-box {
-      width: min(100%, 540px);
-      background: var(--panel);
-      border: 1px solid rgba(197, 164, 109, 0.35);
-      border-radius: 20px;
-      padding: 24px 26px;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .img-modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .img-modal-head h3 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 600;
-    }
-
-    .img-modal-close-x {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--muted);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font: inherit;
-      font-size: 16px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .img-modal-close-x:hover {
-      color: var(--text);
-      border-color: rgba(197, 164, 109, 0.5);
-    }
-
-    .img-form-field {
-      margin-bottom: 14px;
-    }
-
-    .img-form-field label {
-      display: block;
-      font-size: 12px;
-      color: #cfcdc6;
-      margin-bottom: 6px;
-    }
-
-    .img-form-input, .img-form-select, .img-form-textarea {
-      width: 100%;
-      background: #111214;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font: inherit;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .img-form-input:focus, .img-form-select:focus, .img-form-textarea:focus {
-      border-color: rgba(197, 164, 109, 0.6);
-    }
-
-    .img-form-textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    .img-drop-btn {
-      width: 100%;
-      background: rgba(197, 164, 109, 0.1);
-      border: 1px dashed rgba(197, 164, 109, 0.48);
-      color: var(--gold);
-      border-radius: 12px;
-      padding: 14px;
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .img-drop-btn:hover {
-      background: rgba(197, 164, 109, 0.18);
-    }
-
-    .img-preview-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .img-preview-item {
-      position: relative;
-      width: 68px;
-      height: 54px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-    }
-
-    .img-preview-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .img-preview-item button {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(17, 18, 20, 0.85);
-      color: #fff;
-      font-size: 11px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .osama-upload-mp4 {
-      background: rgba(197, 164, 109, 0.12);
-      border: 1px solid rgba(197, 164, 109, 0.45);
-      color: var(--gold);
-      border-radius: 999px;
-      padding: 9px 18px;
-      font: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-
-    .osama-upload-mp4:hover {
-      background: var(--gold);
-      color: #171512;
-      transform: translateY(-1px);
-    }
 
     .osama-thumb-video {
       width: 100%;
@@ -573,9 +390,6 @@
       color: #171512;
     }
 
-    .osama-empty-actions {
-      margin-top: 16px;
-    }
 
     .osama-modal-actions {
       display: flex;
@@ -585,27 +399,6 @@
       flex-wrap: wrap;
     }
 
-    .osama-modal-delete {
-      background: rgba(217, 107, 107, 0.12);
-      color: #e07a7a;
-      border: 1px solid rgba(217, 107, 107, 0.35);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font: inherit;
-      font-size: 12px;
-      cursor: pointer;
-      display: none;
-      transition: background 0.2s ease;
-    }
-
-    .osama-modal-delete.show {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .osama-modal-delete:hover {
-      background: rgba(217, 107, 107, 0.24);
-    }
 
     .osama-filters {
       display: flex;
@@ -728,57 +521,6 @@
       font-size: 12px;
     }
 
-    .osama-quick-upload {
-      position: absolute;
-      bottom: 14px;
-      right: 16px;
-      z-index: 3;
-      background: rgba(17, 18, 20, 0.84);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(197, 164, 109, 0.58);
-      color: var(--gold);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-
-    .osama-quick-upload:hover {
-      background: var(--gold);
-      color: #171512;
-      transform: translateY(-1px);
-    }
-
-    .osama-modal-add-img {
-      background: rgba(197, 164, 109, 0.14);
-      border: 1px solid rgba(197, 164, 109, 0.45);
-      color: var(--gold);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .osama-modal-add-img.show {
-      display: inline-flex;
-    }
-
-    .osama-modal-add-img:hover {
-      background: var(--gold);
-      color: #171512;
-    }
 
     .osama-thumb-img {
       width: 100%;
@@ -1303,7 +1045,6 @@
         </div>
         <div class="osama-filters-row">
           <div id="filterBar" class="osama-filters" role="tablist" aria-label="تصفية الأعمال"></div>
-          <div class="osama-edit-tools" aria-hidden="true"></div>
         </div>
         <div id="projectGrid" class="osama-grid"></div>
       </section>
@@ -1368,11 +1109,44 @@
         <h3 id="modalTitle"></h3>
         <p id="modalDesc"></p>
         <div class="osama-modal-actions">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button id="closeModalBtn" class="osama-modal-close" type="button">إغلاق المعاينة</button>
-          </div>
+          <button id="closeModalBtn" class="osama-modal-close" type="button">إغلاق المعاينة</button>
         </div>
       </div>
+    </div>
+  </div>
+
+      <form id="addImagesForm">
+        <div class="img-form-field">
+          <label for="imgTargetSelect">أين تريد إضافة الصور؟</label>
+          <select id="imgTargetSelect" class="img-form-select"></select>
+        </div>
+        <div id="newProjectFields" style="display:none;">
+          <div class="img-form-field">
+            <label for="newProjCategory">التصنيف</label>
+            <select id="newProjCategory" class="img-form-select">
+              <option value="تصاميم">تصاميم</option>
+              <option value="هويات بصرية">هويات بصرية</option>
+            </select>
+          </div>
+          <div class="img-form-field">
+            <label for="newProjTitle">عنوان المشروع</label>
+            <input id="newProjTitle" class="img-form-input" type="text" placeholder="مثال: تصاميم حملة إعلانية" />
+          </div>
+          <div class="img-form-field">
+            <label for="newProjDesc">وصف مختصر</label>
+            <textarea id="newProjDesc" class="img-form-textarea" placeholder="وصف موجز للمشروع وفكرته..."></textarea>
+          </div>
+        </div>
+        <div class="img-form-field">
+          <label>اختر الصور من جهازك</label>
+          <button id="pickImagesBtn" class="img-drop-btn" type="button">+ اختيار صورة أو عدة صور</button>
+          <div id="imgPreviewList" class="img-preview-list"></div>
+        </div>
+        <div class="osama-modal-actions" style="margin-top:18px;">
+          <button type="submit" class="osama-modal-close">إضافة للمعرض</button>
+          <button id="cancelAddImagesBtn" type="button" class="osama-filter">إلغاء</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1601,7 +1375,7 @@
         } else {
           const ph = document.createElement("div");
           ph.className = "osama-thumb-placeholder";
-          ph.innerHTML = '<span>لا توجد صور مضافة بعد</span><small>قريبًا</small>';
+          ph.innerHTML = '<span>قريبًا — سيتم إضافة الصور هنا</span>';
           modalThumb.appendChild(ph);
         }
 
@@ -1698,12 +1472,7 @@
       if (!visible.length) {
         const emptyBox = document.createElement("div");
         emptyBox.className = "osama-empty";
-        if (activeCategory === "تحريك") {
-          emptyBox.innerHTML =
-            '<div>لا توجد مقاطع في قسم «تحريك» بعد.</div>';
-        } else {
-          emptyBox.innerHTML = '<div>قريبًا — سيتم إضافة أعمال قسم «' + escapeHtml(activeCategory) + '» هنا.</div>';
-        }
+        emptyBox.innerHTML = '<div>قريبًا — سيتم إضافة أعمال قسم «' + escapeHtml(activeCategory) + '» هنا.</div>';
         projectGrid.appendChild(emptyBox);
         return;
       }
@@ -1726,7 +1495,7 @@
               '<span class="osama-number">' + mark + " / " + total + "</span>" +
               '<span class="osama-photo-count" dir="ltr">MP4</span>' +
               '<span class="osama-play-badge" aria-hidden="true">▶</span>' +
-              '<video class="osama-thumb-video" src="' + escapeHtml(project.videoUrl) + '" autoplay loop autoplay loop muted playsinline preload="metadata"></video>' +
+              '<video class="osama-thumb-video" src="' + escapeHtml(project.videoUrl) + '" autoplay loop muted playsinline preload="metadata"></video>' +
             "</div>" +
             '<div class="osama-card-info">' +
               '<div class="osama-card-top"><span>' + escapeHtml(project.category) + "</span><span>" + escapeHtml(project.subtitle || "مقطع فيديو · MP4") + "</span></div>" +
@@ -1750,7 +1519,6 @@
               "<h3>" + escapeHtml(project.title) + "</h3>" +
               "<p>" + escapeHtml(project.description) + "</p>" +
             "</div>";
-
         }
 
         card.addEventListener("click", () => openProjectModal(project.id));
@@ -1763,6 +1531,7 @@
         projectGrid.appendChild(card);
       });
     }
+
 
     /* وسائل التواصل */
     function renderContacts() {
@@ -1826,6 +1595,7 @@
     }
 
     loadHostedMotionVideos();
+
     /* فحص تلقائي لصور مجلد agency على الاستضافة (design1.jpg..design12.jpg أو .png أو .webp) */
     function loadHostedAgencyImages() {
       const target = projects.find((p) => p.id === "p_agency");
