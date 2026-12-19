@@ -813,6 +813,11 @@
       display: inline-block;
     }
 
+    .osama-contact-item .osama-phone-blur {
+      filter: blur(5px);
+      user-select: none;
+    }
+
     .osama-footer {
       border-top: 1px solid var(--line);
       padding: 25px 0;
@@ -1612,7 +1617,7 @@
           link.href = "https://wa.me/" + digits;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          link.innerHTML = '<div><small>' + escapeHtml(item.label) + '</small><strong>' + escapeHtml(item.value) + '</strong></div><span style="color:var(--gold)">↙</span>';
+          link.innerHTML = '<div><small>' + escapeHtml(item.label) + '</small><strong class="osama-phone-blur">' + escapeHtml(item.value) + '</strong></div><span style="color:var(--gold)">↙</span>';
           contactGrid.appendChild(link);
         } else {
           const btn = document.createElement("button");
